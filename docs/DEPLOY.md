@@ -28,3 +28,14 @@
 - The `X-Robots-Tag` host rules in `_headers` were not applied on workers.dev at first check. The preview URL is not linked anywhere; after go-live set `"workers_dev": false` so only elektratel.com serves the site.
 - Forms: Microsoft Graph (app `elektratel-website-mail`, Mail.Send) sends from/to the shared mailbox info@elektratel.com. Turnstile widget `elektratel-website` (site key in `src/components/Turnstile.astro`). Secrets set in Cloudflare by the owner. Contact form test e-mail received in info@ on 2026-12-19.
 - Open hardening: restrict the Graph app to info@ only (Exchange application access policy / RBAC for Applications). Client secret expires within 24 months — renew before expiry.
+
+## Live status (2026-12-19, go-live approved by owner)
+- Cloudflare zone elektratel.com (Free plan, zone id a31adb6871f8bc3554d3fa12f45eacfd) active 21:02 UTC.
+- GoDaddy nameservers changed to liz.ns.cloudflare.com / yoxall.ns.cloudflare.com. Domain stays registered at GoDaddy. DNSSEC is off.
+- All mail/M365 records copied 1:1 and DNS only: MX, SPF TXT, autodiscover, enterpriseenrollment, enterpriseregistration, lyncdiscover, sip, two SRV. Full GoDaddy zone backup: project folder backup-live-2026-12-19/godaddy-dns-zone-2026-12-19.md.
+- GoDaddy A records (76.223.105.230, 13.248.243.5) and CNAME www were removed in Cloudflare; elektratel.com and www.elektratel.com are Worker custom domains.
+- Redirect rule: www.elektratel.com -> https://elektratel.com (301, path and query kept). Always Use HTTPS on, SSL mode Full.
+- workers_dev and preview_urls are off (the workers.dev preview no longer exists).
+- Verified 21:20 UTC: 19 pages 200, unknown URL 404, old URLs 301 to new pages, http/www -> https apex, HSTS/CSP/X-Frame-Options present, Turnstile key loads.
+- Keep the GoDaddy Website Builder subscription active until at least 2027-01-18 as fallback. Do not cancel without owner approval.
+- Rollback: GoDaddy > elektratel.com > DNS > Naamservers > GoDaddy-naamservers (needs SMS code). The old GoDaddy DNS zone is still there.
