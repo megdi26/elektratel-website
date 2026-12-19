@@ -39,3 +39,5 @@
 - Verified 21:20 UTC: 19 pages 200, unknown URL 404, old URLs 301 to new pages, http/www -> https apex, HSTS/CSP/X-Frame-Options present, Turnstile key loads.
 - Keep the GoDaddy Website Builder subscription active until at least 2027-01-18 as fallback. Do not cancel without owner approval.
 - Rollback: GoDaddy > elektratel.com > DNS > Naamservers > GoDaddy-naamservers (needs SMS code). The old GoDaddy DNS zone is still there.
+- 2026-12-19 22:40 UTC: HTTP/3 (QUIC) turned off in the zone after the owner's Chrome showed ERR_QUIC_PROTOCOL_ERROR while the site answered 200 worldwide (check-host.net). Can be turned back on later.
+- Live form tests: contact form mails received in info@ at 21:23 and 21:27 UTC.
