@@ -14,5 +14,8 @@
   Cache-Control: public, max-age=2592000
 
 # Preview deployments must never be indexed by search engines.
-https://*.workers.dev/*
+https://elektratel-website.bahri-ec3.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://:version-elektratel-website.bahri-ec3.workers.dev/*
   X-Robots-Tag: noindex, nofollow
