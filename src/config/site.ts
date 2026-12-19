@@ -7,7 +7,7 @@ export const company = {
   legalName: 'Elektratel B.V.',
   shortName: 'Elektratel',
   url: 'https://elektratel.com',
-  email: 'bahri@elektratel.com',
+  email: 'info@elektratel.com',
   phoneDisplay: '06 46 99 75 96',
   phoneE164: '+31646997596',
   kvk: '99037491',

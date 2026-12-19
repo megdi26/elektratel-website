@@ -4,7 +4,7 @@ export interface Mail { subject: string; text: string; html: string; replyTo?: s
 
 export interface MailEnv {
   MAIL_PROVIDER?: 'cloudflare' | 'graph' | 'none';
-  MAIL_TO: string;                 // e.g. bahri@elektratel.com (must be a verified destination for Cloudflare free plan)
+  MAIL_TO: string;                 // e.g. info@elektratel.com (must be a verified destination for Cloudflare free plan)
   MAIL_FROM: string;               // e.g. website@elektratel.com (Cloudflare) or the M365 mailbox used to send (Graph)
   EMAIL?: { send(msg: { to: string; from: string; subject: string; text: string; html: string; replyTo?: string }): Promise<unknown> };
   GRAPH_TENANT_ID?: string;        // secrets — set with `wrangler secret put`, never in git

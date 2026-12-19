@@ -1,6 +1,6 @@
 // Progressive enhancement for the forms. Without JavaScript the form still posts and the server redirects.
 (function () {
-  var fallback = 'Uw bericht kon niet worden verzonden. Probeer het later opnieuw, of mail naar bahri@elektratel.com of bel 06 46 99 75 96.';
+  var fallback = 'Uw bericht kon niet worden verzonden. Probeer het later opnieuw, of mail naar info@elektratel.com of bel 06 46 99 75 96.';
   function clearErrors(form) {
     form.querySelectorAll('.field-error').forEach(function (e) { e.remove(); });
     form.querySelectorAll('[aria-invalid]').forEach(function (e) { e.removeAttribute('aria-invalid'); e.removeAttribute('aria-describedby'); });

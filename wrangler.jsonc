@@ -18,9 +18,9 @@
   "workers_dev": true,
   "preview_urls": true,
   "vars": {
-    "MAIL_PROVIDER": "graph",          // chosen 2026-12-19 (Microsoft Graph via M365). Secrets set in the Cloudflare dashboard.
-    "MAIL_TO": "bahri@elektratel.com",
-    "MAIL_FROM": "bahri@elektratel.com",
+    "MAIL_PROVIDER": "graph",          // Microsoft Graph via M365; info@ is a shared mailbox. Secrets set in the Cloudflare dashboard.
+    "MAIL_TO": "info@elektratel.com",
+    "MAIL_FROM": "info@elektratel.com",
     "ALLOWED_ORIGINS": "https://elektratel.com,https://www.elektratel.com"
   }
   // Secrets (never in git): TURNSTILE_SECRET_KEY, and for Graph: GRAPH_TENANT_ID, GRAPH_CLIENT_ID, GRAPH_CLIENT_SECRET
