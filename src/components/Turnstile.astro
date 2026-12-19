@@ -1,7 +1,7 @@
 ---
 // Cloudflare Turnstile spam check. Site key comes from PUBLIC_TURNSTILE_SITE_KEY at build time.
-// Fallback = Cloudflare's official always-pass TEST key, for local/preview builds only.
-const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
+// Default = Elektratel's public site key (hostnames: elektratel.com + the workers.dev preview). Local testing: set PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA.
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAAG3693kPU_DL8YAJ';
 ---
 <div class="cf-turnstile" data-sitekey={siteKey} data-language="nl" data-theme="light"></div>
 <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
