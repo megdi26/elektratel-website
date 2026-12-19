@@ -26,4 +26,5 @@
 - Cloudflare Workers Builds is connected to GitHub `main`; every push deploys to https://elektratel-website.bahri-ec3.workers.dev
 - Verified: all 16 pages 200, old URLs 301, unknown URL 404, security headers present, mobile menu works.
 - The `X-Robots-Tag` host rules in `_headers` were not applied on workers.dev at first check. The preview URL is not linked anywhere; after go-live set `"workers_dev": false` so only elektratel.com serves the site.
-- Forms on preview: Turnstile secret not set yet → submissions are refused with an error (no false success). Mail provider not chosen yet.
+- Forms: Microsoft Graph (app `elektratel-website-mail`, Mail.Send) sends from/to the shared mailbox info@elektratel.com. Turnstile widget `elektratel-website` (site key in `src/components/Turnstile.astro`). Secrets set in Cloudflare by the owner. Contact form test e-mail received in info@ on 2026-12-19.
+- Open hardening: restrict the Graph app to info@ only (Exchange application access policy / RBAC for Applications). Client secret expires within 24 months — renew before expiry.
