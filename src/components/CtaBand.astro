@@ -1,0 +1,16 @@
+---
+interface Props { title: string; text?: string; primary?: { label: string; href: string }; secondary?: { label: string; href: string } }
+const { title, text, primary = { label: 'Vraag een offerte aan', href: '/offerte-aanvragen' }, secondary = { label: 'Neem contact op', href: '/contact' } } = Astro.props;
+---
+<section class="section section--navy cta-band">
+  <div class="container cta-inner">
+    <div>
+      <h2>{title}</h2>
+      {text && <p class="lead">{text}</p>}
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--primary" href={primary.href}>{primary.label}</a>
+      {secondary && <a class="btn btn--ghost" href={secondary.href}>{secondary.label}</a>}
+    </div>
+  </div>
+</section>

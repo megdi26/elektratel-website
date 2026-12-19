@@ -1,0 +1,45 @@
+---
+import Turnstile from './Turnstile.astro';
+import { company } from '../config/site';
+const services = ['Databekabeling', 'Netwerkinfrastructuur', 'Patchkasten', 'Metingen en certificering', 'Brandmeldbekabeling', 'Beveiligingsbekabeling', 'Toegangscontrole', 'Netwerkrenovatie', 'Anders'];
+---
+<form class="form js-form" action="/api/offerte" method="post" novalidate
+  data-success="Bedankt voor uw aanvraag. Wij hebben uw bericht ontvangen en nemen zo spoedig mogelijk contact met u op.">
+  <div class="form-row">
+    <div class="field"><label for="q-bedrijf">Bedrijfsnaam</label><input type="text" id="q-bedrijf" name="bedrijfsnaam" required maxlength="120" autocomplete="organization" /></div>
+    <div class="field"><label for="q-naam">Naam contactpersoon</label><input type="text" id="q-naam" name="naam" required maxlength="120" autocomplete="name" /></div>
+  </div>
+  <div class="form-row">
+    <div class="field"><label for="q-email">E-mailadres</label><input id="q-email" name="email" type="email" required maxlength="160" autocomplete="email" /></div>
+    <div class="field"><label for="q-tel">Telefoonnummer</label><input id="q-tel" name="telefoon" type="tel" required maxlength="30" autocomplete="tel" /></div>
+  </div>
+  <div class="form-row">
+    <div class="field"><label for="q-project">Projectnaam</label><input id="q-project" name="projectnaam" required maxlength="160" /></div>
+    <div class="field"><label for="q-locatie">Projectlocatie</label><input id="q-locatie" name="projectlocatie" required maxlength="160" placeholder="Plaats en eventueel adres" /></div>
+  </div>
+  <div class="field">
+    <fieldset id="q-diensten" data-group-required>
+      <legend>Gewenste dienstverlening</legend>
+      <div class="checks">
+        {services.map((s, i) => <label class="check"><input type="checkbox" name="diensten" value={s} id={`q-d${i}`} /> {s}</label>)}
+      </div>
+    </fieldset>
+  </div>
+  <div class="form-row">
+    <div class="field"><label for="q-aantal">Geschat aantal aansluitingen <span class="opt">(optioneel)</span></label><input id="q-aantal" name="aansluitingen" inputmode="numeric" pattern="[0-9]*" maxlength="6" /></div>
+    <div class="field"><label for="q-start">Gewenste startdatum</label><input id="q-start" name="startdatum" type="date" required /></div>
+    <div class="field"><label for="q-eind">Gewenste opleverdatum <span class="opt">(optioneel)</span></label><input id="q-eind" name="opleverdatum" type="date" /></div>
+  </div>
+  <div class="field"><label for="q-omschrijving">Omschrijving van de werkzaamheden</label>
+    <textarea id="q-omschrijving" name="omschrijving" required maxlength="5000" aria-describedby="q-omschrijving-hint"></textarea>
+    <p class="hint" id="q-omschrijving-hint">Beschrijf de werkzaamheden, het type gebouw en eventuele bijzonderheden.</p></div>
+  <div class="note">
+    <p><strong>Bijlagen en technische tekeningen (optioneel):</strong> om uw documenten vertrouwelijk te houden, kunt u tekeningen of een bestek na het versturen van dit formulier e-mailen naar <a href={`mailto:${company.email}`}>{company.email}</a>. Vermeld daarbij de projectnaam.</p>
+  </div>
+  <div class="hp" aria-hidden="true"><label for="q-website">Laat dit veld leeg</label><input id="q-website" name="website" tabindex="-1" autocomplete="off" /></div>
+  <div class="field"><label class="check"><input type="checkbox" name="privacy" value="ja" required id="q-privacy" /> Ik ga akkoord met de verwerking van mijn gegevens volgens de <a href="/privacyverklaring" target="_blank" rel="noopener">privacyverklaring</a>.</label></div>
+  <Turnstile />
+  <div class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+  <div><button class="btn btn--primary" type="submit">Verstuur uw aanvraag</button></div>
+  <p class="hint">Een offerteaanvraag is vrijblijvend.</p>
+</form>

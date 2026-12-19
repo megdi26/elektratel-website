@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+---
+<BaseLayout title="Pagina niet gevonden | Elektratel" description="Deze pagina bestaat niet (meer)." noindex>
+  <PageHero title="Deze pagina bestaat niet" subtitle="De pagina is verplaatst of bestaat niet meer.">
+    <div class="btn-row"><a class="btn btn--primary" href="/diensten">Bekijk onze diensten</a><a class="btn btn--ghost" href="/contact">Contact</a></div>
+  </PageHero>
+</BaseLayout>

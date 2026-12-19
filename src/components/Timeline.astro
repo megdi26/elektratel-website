@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import { processSteps } from '../data/process';
+interface Props { compact?: boolean; headingLevel?: 'h2' | 'h3' }
+const { compact = false, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+<ol class:list={['timeline', { 'timeline--compact': compact }]}>
+  {processSteps.map((s) => (
+    <li class="timeline-step">
+      <span class="timeline-marker"><Icon name={s.icon} size={24} /></span>
+      <div class="timeline-body">
+        <span class="timeline-num">{s.n}</span>
+        <H class="timeline-title">{s.title}</H>
+        {!compact && <p>{s.text}</p>}
+      </div>
+    </li>
+  ))}
+</ol>

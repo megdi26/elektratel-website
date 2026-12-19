@@ -1,0 +1,30 @@
+{
+  // Cloudflare Workers config for elektratel.com.
+  // Static pages come from dist/ (astro build). The Worker script only handles /api/*.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "elektratel-website",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true },
+  // Preview URLs per version (workers.dev). Production custom domain is added only after go-live approval:
+  // "routes": [{ "pattern": "elektratel.com", "custom_domain": true }, { "pattern": "www.elektratel.com", "custom_domain": true }],
+  "workers_dev": true,
+  "preview_urls": true,
+  "vars": {
+    "MAIL_PROVIDER": "none",           // set to "cloudflare" or "graph" once delivery is configured (see docs/FORMS.md)
+    "MAIL_TO": "bahri@elektratel.com",
+    "MAIL_FROM": "website@elektratel.com",
+    "ALLOWED_ORIGINS": "https://elektratel.com,https://www.elektratel.com"
+  }
+  // Secrets (never in git): TURNSTILE_SECRET_KEY, and for Graph: GRAPH_TENANT_ID, GRAPH_CLIENT_ID, GRAPH_CLIENT_SECRET
+  // Optional bindings, enable when configured in the Cloudflare dashboard:
+  // "send_email": [{ "name": "EMAIL", "remote": true }],
+  // "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }]
+}

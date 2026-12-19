@@ -1,0 +1,23 @@
+---
+import type { Project } from '../data/projects';
+interface Props { project: Project }
+const { project: p } = Astro.props;
+const photo = p.photos?.find((f) => f.permission);
+---
+<article class="card project-card">
+  {photo && <figure class="photo"><img src={photo.src} alt={photo.alt} loading="lazy" width="800" height="600" />
+    {!photo.ownPhoto && <figcaption>Illustratieve afbeelding</figcaption>}</figure>}
+  <h3>{p.name}</h3>
+  <p class="hint">{p.city} · {p.year} · {p.status === 'afgerond' ? 'Afgerond' : 'In uitvoering'}</p>
+  {p.referencePermission && p.clientOrContractor && <p><strong>Opdrachtgever:</strong> {p.clientOrContractor}</p>}
+  <p>{p.scope}</p>
+  <ul class="checklist">
+    {p.dataConnections && <li>{p.dataConnections} data-aansluitingen</li>}
+    {p.patchCabinets && <li>{p.patchCabinets} patchkast(en)</li>}
+    {p.cableTypes && <li>{p.cableTypes.join(', ')}</li>}
+    {p.measurement && <li>{p.measurement}</li>}
+  </ul>
+  {p.performedBy === 'oprichters-als-zzp'
+    ? <p class="note"><small>Dit project maakt deel uit van de eerdere praktijkervaring van onze oprichters als zelfstandig professionals.</small></p>
+    : <p class="hint">Uitgevoerd door Elektratel B.V.</p>}
+</article>

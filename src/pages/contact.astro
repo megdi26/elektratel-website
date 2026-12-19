@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import { company } from '../config/site';
+---
+<BaseLayout title="Contact | Elektratel B.V."
+  description="Neem contact op met Elektratel B.V. in Utrecht voor databekabeling, netwerkinfrastructuur en technische bekabeling. Bel 06 46 99 75 96 of mail ons."
+  breadcrumbs={[{ label: 'Contact' }]}>
+  <PageHero eyebrow="Contact" title="Laten we samen iets realiseren"
+    subtitle="Heeft u vragen over onze dienstverlening, wilt u een project bespreken of bent u op zoek naar een technische samenwerkingspartner? Neem gerust contact op met Elektratel B.V." />
+  <section class="section section--grey">
+    <div class="container grid grid--2 align-start form-layout">
+      <div class="form-card">
+        <h2 class="h3">Stuur ons een bericht</h2>
+        <p>Laat uw contactgegevens en bericht achter via het contactformulier. Wij nemen zo spoedig mogelijk contact met u op.</p>
+        <ContactForm />
+      </div>
+      <aside>
+        <h2 class="h3">Contactgegevens</h2>
+        <ul class="contact-list">
+          <li><Icon name="pin" size={20} /><span><strong>{company.legalName}</strong><br />{company.address.street}<br />{company.address.postalCode} {company.address.city}</span></li>
+          <li><Icon name="phone" size={20} /><a href={`tel:${company.phoneE164}`}>{company.phoneDisplay}</a></li>
+          <li><Icon name="mail" size={20} /><a href={`mailto:${company.email}`}>{company.email}</a></li>
+        </ul>
+        <p>KvK {company.kvk}<br />Btw-identificatienummer {company.vat}</p>
+        <h2 class="h3">Zakelijke samenwerking</h2>
+        <p>Wij staan open voor samenwerking met aannemers, installatiebedrijven, projectorganisaties en andere zakelijke opdrachtgevers. Wij bespreken graag uw wensen en de mogelijkheden voor samenwerking.</p>
+        <p><a class="btn btn--primary" href="/offerte-aanvragen">Vraag een offerte aan</a></p>
+      </aside>
+    </div>
+  </section>
+  <script is:inline src="/js/forms.js" defer></script>
+</BaseLayout>

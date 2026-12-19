@@ -1,0 +1,61 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import { services } from '../data/services';
+import { company } from '../config/site';
+
+interface Props {
+  slug: string;
+  seoTitle: string;
+  description: string;
+  h1: string;
+  subtitle: string;
+  tasksTitle?: string;
+  tasks?: string[];
+  cta: { title: string; text?: string; label: string };
+}
+const { slug, seoTitle, description, h1, subtitle, tasksTitle = 'Onze werkzaamheden', tasks, cta } = Astro.props;
+const service = services.find((s) => s.slug === slug)!;
+const related = services.filter((s) => s.slug !== slug).slice(0, 3);
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: h1,
+  serviceType: service.title,
+  description,
+  provider: { '@id': `${company.url}/#organization` },
+  areaServed: { '@type': 'Country', name: 'Nederland' },
+  url: `${company.url}/diensten/${slug}`,
+};
+---
+<BaseLayout title={seoTitle} description={description}
+  breadcrumbs={[{ label: 'Diensten', href: '/diensten' }, { label: service.title }]}
+  schema={[serviceSchema]}>
+  <PageHero eyebrow="Diensten" title={h1} subtitle={subtitle} />
+  <section class="section">
+    <div class="container grid grid--2 align-start">
+      <div class="prose">
+        <slot />
+      </div>
+      {tasks && (
+        <aside class="card tasks-card" aria-labelledby="tasks-title">
+          <h2 id="tasks-title" class="h3">{tasksTitle}</h2>
+          <ul class="checklist">{tasks.map((t) => <li>{t}</li>)}</ul>
+        </aside>
+      )}
+    </div>
+  </section>
+  <slot name="after" />
+  <CtaBand title={cta.title} text={cta.text} primary={{ label: cta.label, href: '/offerte-aanvragen' }} />
+  <section class="section section--grey">
+    <div class="container">
+      <h2>Andere diensten</h2>
+      <div class="grid grid--3">
+        {related.map((s) => <ServiceCard service={s} />)}
+      </div>
+      <p class="more-link"><a href="/diensten">Bekijk alle diensten</a></p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Timeline from '../components/Timeline.astro';
+import Icon from '../components/Icon.astro';
+import { services } from '../data/services';
+const expertise = [
+  'Gestructureerde databekabeling', 'Netwerkinfrastructuur', 'Montage en afwerking van patchkasten',
+  'Netwerkmetingen en certificering', 'Brandmeldbekabeling', 'Beveiligingsbekabeling', 'Bekabeling voor toegangscontrole',
+];
+const why = [
+  { icon: 'tool', t: 'Praktische technische kennis.' },
+  { icon: 'check', t: 'Zorgvuldige uitvoering.' },
+  { icon: 'chat', t: 'Duidelijke communicatie.' },
+  { icon: 'shield', t: 'Aandacht voor kwaliteit en veiligheid.' },
+  { icon: 'users', t: 'Flexibele en oplossingsgerichte samenwerking.' },
+  { icon: 'doc', t: 'Heldere afspraken.' },
+] as const;
+---
+<BaseLayout
+  title="Elektratel B.V. | Databekabeling & Netwerkinfrastructuur"
+  description="Elektratel B.V. is uw technische partner voor databekabeling, netwerkinfrastructuur, patchkasten en technische bekabelingswerkzaamheden.">
+  <section class="home-hero">
+    <div class="container home-hero-grid">
+      <div>
+        <span class="eyebrow">Databekabeling en netwerkinfrastructuur</span>
+        <h1>Betrouwbare verbindingen. Professionele uitvoering.</h1>
+        <p class="lead">Elektratel B.V. is gespecialiseerd in databekabeling, netwerkinfrastructuur en technische bekabelingswerkzaamheden voor de zakelijke markt.</p>
+        <p>Wij ondersteunen aannemers, installatiebedrijven en zakelijke opdrachtgevers bij de realisatie van betrouwbare en toekomstgerichte technische infrastructuur.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/offerte-aanvragen">Vraag een offerte aan</a>
+          <a class="btn btn--ghost" href="/diensten">Bekijk onze diensten</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="/img/kabelgoot-1024.webp"
+          srcset="/img/kabelgoot-640.webp 640w, /img/kabelgoot-1024.webp 1024w, /img/kabelgoot-1600.webp 1600w"
+          sizes="(max-width: 900px) 100vw, 40vw" width="1024" height="1365"
+          alt="Gebundelde gele netwerkkabels netjes geordend in een kabelgoot" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid--2 align-start">
+      <div>
+        <span class="eyebrow">Onze expertise</span>
+        <h2>Technische infrastructuur voor de zakelijke markt</h2>
+        <p>Met aandacht voor kwaliteit, veiligheid en duidelijke communicatie zorgen wij voor een professionele uitvoering van ieder project.</p>
+      </div>
+      <ul class="checklist">{expertise.map((e) => <li>{e}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="container">
+      <span class="eyebrow">Diensten</span>
+      <h2>Wat wij voor u kunnen doen</h2>
+      <div class="grid grid--3">{services.map((s) => <ServiceCard service={s} />)}</div>
+      <p class="more-link"><a href="/diensten">Bekijk alle diensten</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split-title">
+      <div>
+        <span class="eyebrow">Over Elektratel</span>
+        <p class="highlight">Een nieuwe onderneming. Ervaren vakmensen.</p>
+      </div>
+      <div>
+        <p>Elektratel is opgericht door technische professionals met praktijkervaring in uiteenlopende bekabelings- en infrastructuurprojecten.</p>
+        <p>Door onze kennis, vaardigheden en ambities te bundelen, bieden wij opdrachtgevers een professionele en oplossingsgerichte technische samenwerkingspartner.</p>
+        <h3>Uw technische partner</h3>
+        <p>Van kleinschalige installaties tot omvangrijke bouwprojecten: wij denken mee, werken zorgvuldig en streven naar duurzame oplossingen die aansluiten bij de wensen van onze opdrachtgevers.</p>
+        <p><a href="/over-ons">Meer over Elektratel</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--navy">
+    <div class="container">
+      <span class="eyebrow">Waarom Elektratel?</span>
+      <h2>Waar u op kunt rekenen</h2>
+      <div class="grid grid--3">
+        {why.map((w) => (
+          <div class="feature"><span class="feature-icon"><Icon name={w.icon} size={24} /></span><p>{w.t}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Onze werkwijze</span>
+      <h2>Duidelijke afspraken. Zorgvuldige uitvoering.</h2>
+      <Timeline compact />
+      <p class="more-link"><a href="/werkwijze">Lees meer over onze werkwijze</a></p>
+    </div>
+  </section>
+
+  <CtaBand title="Samen bouwen aan de infrastructuur van morgen"
+    text="Heeft u een project waarvoor u een betrouwbare uitvoerende partner zoekt? Wij bespreken graag de mogelijkheden."
+    secondary={{ label: 'Bekijk onze diensten', href: '/diensten' }} />
+</BaseLayout>

@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { publishedProjects } from '../data/projects';
+const projects = publishedProjects();
+const experience = [
+  'Aanleg en afmontage van Cat6-, Cat6A- en Cat7-databekabeling.',
+  'Montage en inrichting van patchkasten.',
+  'Afmontage van patchpanelen en data-aansluitingen.',
+  'Kabelmanagement, bundeling en labeling.',
+  'Netwerkmetingen en technische oplevering.',
+  'Bekabelingswerkzaamheden voor brandmeld-, beveiligings- en toegangscontrolesystemen.',
+];
+---
+<BaseLayout title="Projecten en ervaring | Elektratel"
+  description="Elektratel is opgericht door technische professionals met praktijkervaring in databekabeling, netwerkinfrastructuur en technische bekabeling in Nederland."
+  breadcrumbs={[{ label: 'Projecten & Ervaring' }]}>
+  <PageHero eyebrow="Projecten & Ervaring" title="Een nieuwe onderneming. Ervaren vakmensen."
+    subtitle="Elektratel B.V. is opgericht door technische professionals met praktijkervaring in databekabeling, netwerkinfrastructuur en technische bekabelingswerkzaamheden." />
+  <section class="section">
+    <div class="container grid grid--2 align-start">
+      <div class="prose">
+        <p>Onze oprichters hebben als zelfstandig ondernemers bijgedragen aan diverse technische projecten in Nederland, in samenwerking met aannemers, installatiebedrijven en andere technische dienstverleners. Samen brengen zij 8 jaar praktijkervaring mee in data-installaties.</p>
+        <p>Deze praktijkervaring vormt de basis van onze huidige dienstverlening.</p>
+        <h2>Ervaring in verschillende projectomgevingen</h2>
+        <p>Dankzij onze praktijkervaring begrijpen wij het belang van een goede voorbereiding, efficiënte uitvoering, duidelijke communicatie en betrouwbare samenwerking.</p>
+      </div>
+      <aside class="card">
+        <h2 class="h3">Onze praktijkervaring omvat onder andere</h2>
+        <ul class="checklist">{experience.map((e) => <li>{e}</li>)}</ul>
+      </aside>
+    </div>
+  </section>
+
+  {projects.length > 0 && (
+    <section class="section section--grey">
+      <div class="container">
+        <h2>Projectvoorbeelden</h2>
+        <div class="grid grid--3">{projects.map((p) => <ProjectCard project={p} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--grey">
+    <div class="container narrow">
+      <h2>Eerdere samenwerkingen</h2>
+      <div class="note">
+        <p>De weergegeven eerdere projectervaring heeft betrekking op werkzaamheden die onze oprichters als zelfstandig professionals hebben uitgevoerd, zowel zelfstandig als in samenwerking met andere partijen.</p>
+        <p>Deze werkzaamheden zijn niet noodzakelijkerwijs onder de naam Elektratel B.V. uitgevoerd.</p>
+        <p>Referenties kunnen in overleg en met toestemming van de betrokken opdrachtgevers worden verstrekt.</p>
+      </div>
+    </div>
+  </section>
+  <CtaBand title="Uw volgende project"
+    text="Met Elektratel bundelen wij onze kennis, ervaring en ambities binnen één professionele organisatie. Bent u op zoek naar een betrouwbare technische uitvoeringspartner? Wij bespreken graag de mogelijkheden voor uw volgende project." />
+</BaseLayout>

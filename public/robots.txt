@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /bedankt
+Disallow: /formulier-niet-verzonden
+
+Sitemap: https://elektratel.com/sitemap.xml

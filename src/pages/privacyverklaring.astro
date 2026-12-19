@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { company } from '../config/site';
+// Based on the actual implementation (static site on Cloudflare, forms -> e-mail, no analytics).
+// Must be approved by Elektratel before go-live. Keep in sync with docs/SECURITY.md.
+---
+<BaseLayout title="Privacyverklaring | Elektratel B.V."
+  description="Hoe Elektratel B.V. omgaat met persoonsgegevens die u via de website, het contactformulier of het offerteformulier verstrekt."
+  breadcrumbs={[{ label: 'Privacyverklaring' }]}>
+  <PageHero title="Privacyverklaring" subtitle="Laatst bijgewerkt: december 2026" />
+  <section class="section">
+    <div class="container narrow prose">
+      <h2>1. Wie is verantwoordelijk?</h2>
+      <p>{company.legalName}, {company.address.street}, {company.address.postalCode} {company.address.city}, ingeschreven bij de Kamer van Koophandel onder nummer {company.kvk}, is verantwoordelijk voor de verwerking van persoonsgegevens zoals beschreven in deze privacyverklaring.</p>
+      <p>Vragen over privacy kunt u sturen naar <a href={`mailto:${company.email}`}>{company.email}</a> of telefonisch stellen via {company.phoneDisplay}.</p>
+
+      <h2>2. Welke gegevens verwerken wij en waarom?</h2>
+      <h3>Contactformulier en e-mail</h3>
+      <p>Gegevens: naam, bedrijfsnaam (optioneel), e-mailadres, telefoonnummer (optioneel), onderwerp en de inhoud van uw bericht. Doel: uw vraag beantwoorden. Grondslag: ons gerechtvaardigd belang om zakelijke vragen te beantwoorden en, waar van toepassing, de voorbereiding van een overeenkomst.</p>
+      <h3>Offerteformulier</h3>
+      <p>Gegevens: bedrijfsnaam, naam contactpersoon, e-mailadres, telefoonnummer, projectnaam, projectlocatie, gewenste diensten, geschat aantal aansluitingen, gewenste start- en opleverdatum en de omschrijving van de werkzaamheden. Doel: uw aanvraag beoordelen en een offerte opstellen. Grondslag: de voorbereiding van een overeenkomst op uw verzoek.</p>
+      <h3>Tekeningen en projectdocumenten</h3>
+      <p>Via de website kunnen geen bestanden worden geüpload. Documenten die u ons per e-mail stuurt, gebruiken wij uitsluitend voor het beoordelen van uw aanvraag en het uitvoeren van de opdracht, en wij behandelen deze vertrouwelijk.</p>
+      <h3>Opdrachten en facturatie</h3>
+      <p>Gegevens: contact- en adresgegevens, KvK- en btw-nummer van uw organisatie, factuur- en betaalgegevens. Doel: uitvoering van de overeenkomst, facturatie en administratie. Grondslag: de overeenkomst en onze wettelijke (fiscale) verplichtingen.</p>
+      <h3>Websitebezoek en beveiliging</h3>
+      <p>Bij een bezoek aan de website worden technische gegevens verwerkt, zoals uw IP-adres, browsertype en het tijdstip van het bezoek. Dit is nodig om de website te tonen en te beveiligen. Bij het versturen van een formulier gebruiken wij Cloudflare Turnstile om misbruik en spam te voorkomen; daarbij worden technische gegevens van uw browser beoordeeld. Grondslag: ons gerechtvaardigd belang bij een veilige en goed werkende website.</p>
+      <p>Wij verkopen uw gegevens niet en gebruiken ze niet voor geautomatiseerde besluitvorming of profilering.</p>
+
+      <h2>3. Hoe lang bewaren wij uw gegevens?</h2>
+      <ul>
+        <li>Formulierinzendingen worden niet op de website of bij de hostingpartij opgeslagen; zij worden alleen per e-mail aan ons doorgestuurd.</li>
+        <li>Aanvragen en berichten die niet tot een opdracht leiden, bewaren wij maximaal 12 maanden na het laatste contact.</li>
+        <li>Gegevens die onderdeel worden van onze administratie (zoals offertes, opdrachten en facturen) bewaren wij 7 jaar, op grond van de fiscale bewaarplicht.</li>
+      </ul>
+
+      <h2>4. Met wie delen wij gegevens?</h2>
+      <p>Wij schakelen de volgende dienstverleners in, die gegevens in onze opdracht verwerken:</p>
+      <ul>
+        <li><strong>Cloudflare</strong> – hosting en beveiliging van de website, spamcontrole (Turnstile) en het doorsturen van formulierinzendingen.</li>
+        <li><strong>Microsoft</strong> – zakelijke e-mail via Microsoft 365.</li>
+      </ul>
+      <p>Met deze partijen gelden verwerkersvoorwaarden. Wij delen uw gegevens niet met andere partijen, tenzij dit wettelijk verplicht is.</p>
+
+      <h2>5. Doorgifte buiten de Europese Economische Ruimte</h2>
+      <p>Cloudflare en Microsoft zijn Amerikaanse ondernemingen. Daardoor kunnen gegevens buiten de Europese Economische Ruimte worden verwerkt. Dit gebeurt alleen met passende waarborgen, zoals het EU-VS Data Privacy Framework of de standaardcontractbepalingen van de Europese Commissie.</p>
+
+      <h2>6. Cookies</h2>
+      <p>Wij gebruiken geen analytische cookies, marketingcookies of andere trackingtechnieken. Daarom tonen wij geen cookiebanner. Alleen technisch noodzakelijke middelen voor de werking en beveiliging van de website en de spamcontrole kunnen worden gebruikt. Als dit verandert, passen wij deze verklaring aan en vragen wij waar nodig eerst uw toestemming.</p>
+
+      <h2>7. Beveiliging</h2>
+      <p>Wij nemen passende technische en organisatorische maatregelen om uw gegevens te beschermen, waaronder versleutelde verbindingen (HTTPS), beveiligingsheaders, spamcontrole, controle van formulierinvoer en beveiligde accounts met beperkte toegang.</p>
+
+      <h2>8. Uw rechten</h2>
+      <p>U heeft het recht op inzage, correctie, verwijdering, beperking van de verwerking en overdraagbaarheid van uw gegevens. Ook kunt u bezwaar maken tegen verwerking op basis van gerechtvaardigd belang. Stuur uw verzoek naar <a href={`mailto:${company.email}`}>{company.email}</a>; wij reageren binnen een maand.</p>
+
+      <h2>9. Klachten</h2>
+      <p>Bent u niet tevreden over hoe wij met uw gegevens omgaan? Neem dan eerst contact met ons op. U kunt ook een klacht indienen bij de Autoriteit Persoonsgegevens via <a href="https://autoriteitpersoonsgegevens.nl" rel="noopener">autoriteitpersoonsgegevens.nl</a>.</p>
+
+      <h2>10. Wijzigingen</h2>
+      <p>Wij kunnen deze privacyverklaring aanpassen. De meest recente versie staat altijd op deze pagina.</p>
+    </div>
+  </section>
+</BaseLayout>

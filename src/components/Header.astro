@@ -1,0 +1,44 @@
+---
+import { mainNav } from '../config/site';
+import { services, serviceHref } from '../data/services';
+const current = Astro.url.pathname.replace(/\.html$/, '');
+const isActive = (href: string) => href === '/' ? current === '/' || current === '/index' : current === href || current.startsWith(href + '/');
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand" aria-label="Elektratel B.V. – naar de startpagina">
+      <picture>
+        <source srcset="/img/elektratel-logo.webp" type="image/webp" />
+        <img src="/img/elektratel-logo.png" alt="Elektratel – Data en netwerken" width="305" height="120" />
+      </picture>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="nav-toggle-label">Menu</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Hoofdmenu">
+      <ul class="nav-list">
+        {mainNav.map((item) => (
+          'dropdown' in item && item.dropdown ? (
+            <li class="has-dropdown">
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+              <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="dd-diensten">
+                <span class="visually-hidden">Toon alle diensten</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+              </button>
+              <ul id="dd-diensten" class="dropdown">
+                {services.map((s) => (
+                  <li><a href={serviceHref(s)} aria-current={current === serviceHref(s) ? 'page' : undefined}>{s.title}</a></li>
+                ))}
+                <li class="dropdown-all"><a href="/diensten">Alle diensten</a></li>
+              </ul>
+            </li>
+          ) : (
+            <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+          )
+        ))}
+      </ul>
+      <a class="btn btn--primary header-cta" href="/offerte-aanvragen">Offerte aanvragen</a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services } from '../data/services';
+---
+<BaseLayout title="Diensten | Databekabeling en technische bekabeling | Elektratel"
+  description="Databekabeling, netwerkinfrastructuur, patchkasten, netwerkmetingen en bekabeling voor brandmeld-, beveiligings- en toegangscontrolesystemen."
+  breadcrumbs={[{ label: 'Diensten' }]}>
+  <PageHero eyebrow="Onze diensten" title="Technische oplossingen voor een verbonden toekomst"
+    subtitle="Elektratel ondersteunt zakelijke opdrachtgevers bij uiteenlopende werkzaamheden op het gebied van databekabeling en technische infrastructuur." />
+  <section class="section">
+    <div class="container">
+      <p class="lead narrow">Wij richten ons op een professionele uitvoering, afgestemd op de technische eisen en planning van ieder project.</p>
+      <div class="grid grid--3">{services.map((s) => <ServiceCard service={s} headingLevel="h2" />)}</div>
+    </div>
+  </section>
+  <CtaBand title="Een oplossing op maat"
+    text="Ieder project is anders. Daarom bespreken wij vooraf de werkzaamheden, technische vereisten en gewenste planning. Neem contact met ons op om de mogelijkheden voor uw project te bespreken." />
+</BaseLayout>

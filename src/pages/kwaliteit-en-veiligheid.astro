@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { publishedQualifications } from '../data/qualifications';
+const quals = publishedQualifications();
+const kinds = {
+  'persoonlijk-vakbekwaamheid': 'Persoonlijke vakbekwaamheid',
+  'veiligheidstraining': 'Veiligheidstrainingen',
+  'technische-training': 'Technische trainingen',
+  'bedrijfscertificering': 'Certificeringen van Elektratel B.V.',
+} as const;
+const principles = [
+  'Werken volgens overeengekomen technische specificaties.', 'Aandacht voor veiligheid op de werkplek.',
+  'Gebruik van geschikte gereedschappen en meetapparatuur.', 'Zorgvuldige montage en afwerking.',
+  'Duidelijke communicatie met opdrachtgevers.', 'Controle en documentatie van uitgevoerde werkzaamheden waar van toepassing.',
+];
+---
+<BaseLayout title="Kwaliteit en veiligheid | Elektratel"
+  description="Bij Elektratel staan kwaliteit, veiligheid en betrouwbaarheid centraal: werken volgens specificaties, met geschikte meetapparatuur en zorgvuldige afwerking."
+  breadcrumbs={[{ label: 'Kwaliteit & Veiligheid' }]}>
+  <PageHero eyebrow="Kwaliteit en veiligheid" title="Professioneel werken begint met verantwoordelijkheid"
+    subtitle="Bij Elektratel staan kwaliteit, veiligheid en betrouwbaarheid centraal in onze werkzaamheden." />
+  <section class="section">
+    <div class="container grid grid--2 align-start">
+      <div class="prose">
+        <p>Wij vinden het belangrijk dat technische werkzaamheden zorgvuldig worden voorbereid, uitgevoerd en gecontroleerd.</p>
+        <h2>Vakbekwaamheid en ontwikkeling</h2>
+        <p>Wij investeren in technische kennis, professionele vaardigheden en bewustwording op het gebied van veiligheid.</p>
+        <p>Relevante persoonlijke kwalificaties en certificaten kunnen, indien van toepassing, op verzoek aan opdrachtgevers worden verstrekt.</p>
+        <p>Wij streven naar voortdurende verbetering van onze dienstverlening en werkprocessen.</p>
+      </div>
+      <aside class="card"><h2 class="h3">Onze uitgangspunten</h2><ul class="checklist">{principles.map((p) => <li>{p}</li>)}</ul></aside>
+    </div>
+  </section>
+  {quals.length > 0 && (
+    <section class="section section--grey">
+      <div class="container">
+        <h2>Kwalificaties</h2>
+        {Object.entries(kinds).map(([k, label]) => {
+          const list = quals.filter((q) => q.kind === k);
+          return list.length > 0 && (<><h3>{label}</h3><ul class="checklist">{list.map((q) => <li>{q.name} – {q.holder}{q.validUntil && `, geldig tot ${q.validUntil}`}</li>)}</ul></>);
+        })}
+        <p class="hint">Persoonlijke certificaten zijn behaald door de genoemde personen en zijn geen certificering van Elektratel B.V. als bedrijf.</p>
+      </div>
+    </section>
+  )}
+  <CtaBand title="Vragen over onze werkwijze of kwalificaties?" text="Neem contact op; wij informeren u graag." />
+</BaseLayout>

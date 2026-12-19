@@ -1,0 +1,88 @@
+/* Elektratel design tokens — navy / white / industrial grey, brand green from the logo. */
+:root {
+  --navy-900: #0b1625;
+  --navy-800: #0e1a2b;
+  --navy-700: #16263d;
+  --navy-600: #22385a;
+  --grey-50: #f4f6f9;
+  --grey-100: #e8ecf2;
+  --grey-200: #c9d6e6;
+  --grey-500: #5b6778;
+  --grey-700: #3a4452;
+  --text: #1b2430;
+  --white: #ffffff;
+  --green-600: #3e803c;   /* logo green */
+  --green-700: #2f6a2e;
+  --green-100: #e6f1e5;
+  --focus: #f2b705;
+  --danger: #b42318;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgb(14 26 43 / .06), 0 8px 24px rgb(14 26 43 / .06);
+  --max: 1180px;
+  --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 90px; }
+body { margin: 0; font-family: var(--font); font-size: 1.0625rem; line-height: 1.65; color: var(--text); background: var(--white); }
+img, svg { max-width: 100%; height: auto; display: block; }
+a { color: var(--green-700); text-underline-offset: 3px; }
+a:hover { color: var(--navy-700); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3 { line-height: 1.2; color: var(--navy-800); margin: 0 0 .6em; letter-spacing: -.01em; }
+h1 { font-size: clamp(2rem, 4.5vw, 3rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+h3 { font-size: 1.2rem; }
+p { margin: 0 0 1em; }
+ul { padding-left: 1.2em; }
+
+.container { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
+.narrow { max-width: 760px; }
+.section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+.section--grey { background: var(--grey-50); }
+.section--navy { background: var(--navy-800); color: var(--grey-100); }
+.section--navy h2, .section--navy h3 { color: var(--white); }
+.eyebrow { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--green-700); margin-bottom: .75rem; }
+.section--navy .eyebrow, .home-hero .eyebrow, .page-hero .eyebrow { color: #8fd18c; }
+.lead { font-size: 1.2rem; color: var(--grey-700); }
+.section--navy .lead { color: var(--grey-200); }
+
+.skip-link { position: absolute; left: -9999px; top: .5rem; background: var(--white); padding: .6rem 1rem; z-index: 100; }
+.skip-link:focus { left: .5rem; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.35rem; border-radius: 8px; font-weight: 650; text-decoration: none; border: 2px solid transparent; cursor: pointer; font-size: 1rem; line-height: 1.2; }
+.btn--primary { background: var(--green-600); color: var(--white); }
+.btn--primary:hover { background: var(--green-700); color: var(--white); }
+.btn--ghost { border-color: currentColor; color: var(--navy-800); background: transparent; }
+.btn--ghost:hover { background: var(--navy-800); color: var(--white); border-color: var(--navy-800); }
+.home-hero .btn--ghost, .page-hero .btn--ghost, .section--navy .btn--ghost { color: var(--white); }
+.home-hero .btn--ghost:hover, .page-hero .btn--ghost:hover, .section--navy .btn--ghost:hover { background: var(--white); color: var(--navy-800); border-color: var(--white); }
+.btn-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+
+/* Lists with check marks */
+.checklist { list-style: none; padding: 0; margin: 0 0 1em; display: grid; gap: .55rem; }
+.checklist li { position: relative; padding-left: 1.9rem; }
+.checklist li::before { content: ""; position: absolute; left: 0; top: .32em; width: 1.15rem; height: 1.15rem; border-radius: 50%;
+  background: var(--green-100) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%232f6a2e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat; }
+.checklist--2col { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); column-gap: 2rem; }
+.section--navy .checklist li::before { background-color: rgb(255 255 255 / .12); }
+
+/* Grids and cards */
+.grid { display: grid; gap: 1.25rem; }
+.grid--3 { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+.grid--2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.card { background: var(--white); border: 1px solid var(--grey-100); border-radius: var(--radius); padding: 1.6rem; box-shadow: var(--shadow); }
+.card h3 { margin-bottom: .4em; }
+.card p:last-child { margin-bottom: 0; }
+
+.note { border-left: 4px solid var(--green-600); background: var(--grey-50); padding: 1rem 1.25rem; border-radius: 0 var(--radius) var(--radius) 0; color: var(--grey-700); }
+.note p:last-child { margin: 0; }
+
+figure { margin: 0; }
+figcaption { font-size: .85rem; color: var(--grey-500); margin-top: .5rem; }
+.photo { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }

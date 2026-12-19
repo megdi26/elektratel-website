@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+const values = [
+  { icon: 'star', t: 'Kwaliteit', d: 'Zorgvuldige uitvoering en aandacht voor detail.' },
+  { icon: 'check', t: 'Betrouwbaarheid', d: 'Duidelijke afspraken en verantwoordelijkheid nemen.' },
+  { icon: 'shield', t: 'Veiligheid', d: 'Bewust en verantwoord werken.' },
+  { icon: 'users', t: 'Samenwerking', d: 'Open communicatie met opdrachtgevers en projectpartners.' },
+  { icon: 'renovate', t: 'Ontwikkeling', d: 'Voortdurend investeren in kennis, vaardigheden en verbetering.' },
+] as const;
+---
+<BaseLayout title="Over ons | Elektratel B.V. – technische partner met ambitie"
+  description="Elektratel B.V. is een jonge onderneming in databekabeling en technische infrastructuur, opgericht door ervaren technische vakmensen."
+  breadcrumbs={[{ label: 'Over ons' }]}>
+  <PageHero eyebrow="Over Elektratel" title="Een technische partner met ambitie"
+    subtitle="Elektratel B.V. is een jonge en ambitieuze onderneming, gespecialiseerd in databekabeling en technische infrastructuur." />
+  <section class="section">
+    <div class="container grid grid--2 align-start">
+      <div class="prose">
+        <p>Onze onderneming is opgericht vanuit de overtuiging dat succesvolle technische projecten beginnen met vakmanschap, duidelijke afspraken en een betrouwbare samenwerking.</p>
+        <p>Onze oprichters hebben als zelfstandig professionals praktijkervaring opgedaan binnen uiteenlopende technische projecten in Nederland. Met Elektratel bundelen wij deze kennis en ervaring binnen één professionele organisatie.</p>
+        <p>Wij combineren praktische technische kennis met een professionele en oplossingsgerichte werkwijze.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><h2 class="h3">Onze missie</h2>
+          <p>Onze missie is het realiseren van betrouwbare technische infrastructuur die aansluit bij de behoeften van moderne organisaties.</p>
+          <p>Wij willen onze opdrachtgevers ondersteunen met kwalitatief hoogwaardige uitvoering, heldere communicatie en aandacht voor veiligheid.</p></div>
+        <div class="card"><h2 class="h3">Onze visie</h2>
+          <p>De wereld wordt steeds digitaler en de behoefte aan betrouwbare verbindingen blijft groeien. Elektratel wil bijdragen aan deze ontwikkeling door duurzame, efficiënte en toekomstgerichte infrastructuur te realiseren.</p>
+          <p>Wij streven naar langdurige samenwerkingen waarin vertrouwen, kwaliteit en wederzijds respect centraal staan.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--grey">
+    <div class="container">
+      <span class="eyebrow">Kernwaarden</span>
+      <h2>Onze kernwaarden</h2>
+      <div class="values">
+        {values.map((v) => (
+          <div class="card value"><span class="service-icon"><Icon name={v.icon} /></span><h3>{v.t}</h3><p>{v.d}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container narrow">
+      <h2>Samen sterker</h2>
+      <p>Door onze technische kennis en praktijkervaring te combineren, willen wij een betrouwbare partner zijn voor aannemers, installatiebedrijven en zakelijke opdrachtgevers.</p>
+      <p><a href="/projecten-en-ervaring">Lees meer over onze ervaring</a> · <a href="/werkwijze">Bekijk onze werkwijze</a></p>
+    </div>
+  </section>
+  <CtaBand title="Op zoek naar een technische samenwerkingspartner?" text="Wij bespreken graag de mogelijkheden voor uw project." />
+</BaseLayout>

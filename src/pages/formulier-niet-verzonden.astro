@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { company } from '../config/site';
+---
+<BaseLayout title="Bericht niet verzonden | Elektratel" description="Uw bericht kon niet worden verzonden." noindex>
+  <PageHero title="Uw bericht is niet verzonden" subtitle="Er ging iets mis bij het versturen, of niet alle velden waren goed ingevuld. Uw gegevens zijn niet opgeslagen.">
+    <div class="btn-row">
+      <a class="btn btn--primary" href="/offerte-aanvragen">Opnieuw proberen</a>
+      <a class="btn btn--ghost" href={`mailto:${company.email}`}>Mail {company.email}</a>
+    </div>
+  </PageHero>
+</BaseLayout>

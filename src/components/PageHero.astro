@@ -1,0 +1,13 @@
+---
+interface Props { eyebrow?: string; title: string; subtitle?: string; cta?: { label: string; href: string } }
+const { eyebrow, title, subtitle, cta } = Astro.props;
+---
+<section class="page-hero">
+  <div class="container">
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <h1>{title}</h1>
+    {subtitle && <p class="lead">{subtitle}</p>}
+    {cta && <div class="btn-row"><a class="btn btn--primary" href={cta.href}>{cta.label}</a></div>}
+    <slot />
+  </div>
+</section>

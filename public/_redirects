@@ -1,0 +1,12 @@
+# Permanent redirects from the old GoDaddy URLs (live site 2026-12-19).
+/databekabeling                /diensten/databekabeling                  301
+/netwerkinfrastructuur         /diensten/netwerkinfrastructuur           301
+/patchkasten-%26-werkplekken   /diensten/patchkasten                     301
+/patchkasten-&-werkplekken     /diensten/patchkasten                     301
+/netwerkmetingen               /diensten/netwerkmetingen-en-certificering 301
+/brandmeldbekabeling           /diensten/brandmeldbekabeling             301
+/beveiligingsbekabeling        /diensten/beveiligingsbekabeling          301
+/toegangscontrole              /diensten/bekabeling-toegangscontrole     301
+/netwerkrenovatie              /diensten/netwerkrenovatie                301
+/privacybeleid                 /privacyverklaring                        301
+/home                          /                                         301

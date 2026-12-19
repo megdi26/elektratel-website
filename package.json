@@ -1,0 +1,20 @@
+{
+  "name": "elektratel-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "wrangler dev",
+    "check:links": "node scripts/check-links.mjs",
+    "deploy:preview": "astro build && wrangler versions upload",
+    "deploy:production": "astro build && wrangler deploy",
+    "test": "node tests/worker.test.mjs"
+  },
+  "devDependencies": {
+    "astro": "^7.5.2",
+    "esbuild": "^0.28.2",
+    "wrangler": "^4.176.0"
+  }
+}

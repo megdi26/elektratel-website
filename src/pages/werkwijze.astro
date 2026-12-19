@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Timeline from '../components/Timeline.astro';
+---
+<BaseLayout title="Onze werkwijze | Elektratel"
+  description="Van kennismaking tot oplevering: zo verloopt een project met Elektratel, in zes duidelijke stappen met heldere afspraken en zorgvuldige uitvoering."
+  breadcrumbs={[{ label: 'Onze werkwijze' }]}>
+  <PageHero eyebrow="Onze werkwijze" title="Duidelijke afspraken. Zorgvuldige uitvoering."
+    subtitle="Een succesvol project begint met een goede voorbereiding. Daarom hanteren wij een gestructureerde en transparante werkwijze." />
+  <section class="section"><div class="container"><Timeline /></div></section>
+  <section class="section section--grey">
+    <div class="container narrow">
+      <h2>Samenwerking gedurende het gehele project</h2>
+      <p>Wij hechten waarde aan korte communicatielijnen en duidelijke afstemming.</p>
+      <p>Bij wijzigingen of onverwachte omstandigheden zoeken wij in overleg naar passende oplossingen.</p>
+    </div>
+  </section>
+  <CtaBand title="Klaar voor de eerste stap?" text="Beschrijf uw project en wij nemen contact met u op voor een kennismaking." />
+</BaseLayout>

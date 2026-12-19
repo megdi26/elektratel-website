@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import Icon from '../components/Icon.astro';
+import { company } from '../config/site';
+---
+<BaseLayout title="Offerte aanvragen | Elektratel"
+  description="Vraag vrijblijvend een offerte aan voor databekabeling, netwerkinfrastructuur, patchkasten, netwerkmetingen of technische bekabelingswerkzaamheden."
+  breadcrumbs={[{ label: 'Offerte aanvragen' }]}>
+  <PageHero eyebrow="Vraag een offerte aan" title="Uw project begint met een gesprek"
+    subtitle="Bent u op zoek naar een betrouwbare partner voor databekabeling of technische bekabelingswerkzaamheden? Elektratel denkt graag met u mee." />
+  <section class="section section--grey">
+    <div class="container grid grid--2 align-start form-layout">
+      <div class="form-card"><QuoteForm /></div>
+      <aside>
+        <h2 class="h3">Zo werkt het</h2>
+        <p>Beschrijf uw project en deel, indien beschikbaar, relevante tekeningen of technische documentatie.</p>
+        <p>Op basis hiervan bespreken wij de mogelijkheden en stellen wij een passende offerte op.</p>
+        <p><strong>Een offerteaanvraag is vrijblijvend.</strong></p>
+        <h2 class="h3">Liever direct contact?</h2>
+        <ul class="contact-list">
+          <li><Icon name="phone" size={20} /><a href={`tel:${company.phoneE164}`}>{company.phoneDisplay}</a></li>
+          <li><Icon name="mail" size={20} /><a href={`mailto:${company.email}`}>{company.email}</a></li>
+        </ul>
+        <p><a href="/werkwijze">Bekijk hoe een project verloopt</a></p>
+      </aside>
+    </div>
+  </section>
+  <script is:inline src="/js/forms.js" defer></script>
+</BaseLayout>

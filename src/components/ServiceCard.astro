@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+import type { Service } from '../data/services';
+import { serviceHref } from '../data/services';
+interface Props { service: Service; headingLevel?: 'h2' | 'h3' }
+const { service, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+<article class="card service-card">
+  <span class="service-icon"><Icon name={service.icon} /></span>
+  <H class="service-title"><a href={serviceHref(service)} class="stretched">{service.title}</a></H>
+  <p>{service.summary}</p>
+  <span class="service-more" aria-hidden="true">Meer informatie <Icon name="arrow" size={16} /></span>
+</article>

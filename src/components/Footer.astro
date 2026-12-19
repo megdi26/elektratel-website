@@ -1,0 +1,40 @@
+---
+import { company, footerNav } from '../config/site';
+import { services, serviceHref } from '../data/services';
+import Icon from './Icon.astro';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="footer-name">{company.legalName}</p>
+      <p>Databekabeling, netwerkinfrastructuur en technische bekabeling voor de zakelijke markt.</p>
+      <a class="btn btn--primary" href="/offerte-aanvragen">Offerte aanvragen</a>
+    </div>
+    <div>
+      <h2 class="footer-title">Diensten</h2>
+      <ul class="footer-links">
+        {services.map((s) => <li><a href={serviceHref(s)}>{s.title}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">Elektratel</h2>
+      <ul class="footer-links">
+        {footerNav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">Contact</h2>
+      <ul class="footer-contact">
+        <li><Icon name="mail" size={18} /><a href={`mailto:${company.email}`}>{company.email}</a></li>
+        <li><Icon name="phone" size={18} /><a href={`tel:${company.phoneE164}`}>{company.phoneDisplay}</a></li>
+        <li><Icon name="pin" size={18} /><span>{company.address.street}<br />{company.address.postalCode} {company.address.city}</span></li>
+      </ul>
+      <p class="footer-legal">KvK {company.kvk}<br />Btw {company.vat}</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© {year} {company.legalName}</p>
+    <p><a href="/privacyverklaring">Privacyverklaring</a></p>
+  </div>
+</footer>

@@ -1,0 +1,21 @@
+---
+import Turnstile from './Turnstile.astro';
+---
+<form class="form js-form" action="/api/contact" method="post" novalidate
+  data-success="Bedankt voor uw bericht. Wij hebben uw bericht ontvangen en nemen zo spoedig mogelijk contact met u op.">
+  <div class="form-row">
+    <div class="field"><label for="c-naam">Naam</label><input type="text" id="c-naam" name="naam" required maxlength="120" autocomplete="name" /></div>
+    <div class="field"><label for="c-bedrijf">Bedrijfsnaam <span class="opt">(optioneel)</span></label><input type="text" id="c-bedrijf" name="bedrijfsnaam" maxlength="120" autocomplete="organization" /></div>
+  </div>
+  <div class="form-row">
+    <div class="field"><label for="c-email">E-mailadres</label><input id="c-email" name="email" type="email" required maxlength="160" autocomplete="email" /></div>
+    <div class="field"><label for="c-tel">Telefoonnummer <span class="opt">(optioneel)</span></label><input id="c-tel" name="telefoon" type="tel" maxlength="30" autocomplete="tel" /></div>
+  </div>
+  <div class="field"><label for="c-onderwerp">Onderwerp</label><input id="c-onderwerp" name="onderwerp" required maxlength="160" /></div>
+  <div class="field"><label for="c-bericht">Bericht</label><textarea id="c-bericht" name="bericht" required maxlength="5000"></textarea></div>
+  <div class="hp" aria-hidden="true"><label for="c-website">Laat dit veld leeg</label><input id="c-website" name="website" tabindex="-1" autocomplete="off" /></div>
+  <div class="field"><label class="check"><input type="checkbox" name="privacy" value="ja" required id="c-privacy" /> Ik ga akkoord met de verwerking van mijn gegevens volgens de <a href="/privacyverklaring" target="_blank" rel="noopener">privacyverklaring</a>.</label></div>
+  <Turnstile />
+  <div class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+  <div><button class="btn btn--primary" type="submit">Verstuur bericht</button></div>
+</form>
