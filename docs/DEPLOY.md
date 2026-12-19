@@ -21,3 +21,9 @@
 ## Rollback
 - Website only: Cloudflare → Workers → Deployments → roll back to the previous version.
 - Full rollback to GoDaddy: switch nameservers back to `ns41.domaincontrol.com` / `ns42.domaincontrol.com` (GoDaddy zone is unchanged), wait for propagation.
+
+## Preview status (2026-12-19)
+- Cloudflare Workers Builds is connected to GitHub `main`; every push deploys to https://elektratel-website.bahri-ec3.workers.dev
+- Verified: all 16 pages 200, old URLs 301, unknown URL 404, security headers present, mobile menu works.
+- The `X-Robots-Tag` host rules in `_headers` were not applied on workers.dev at first check. The preview URL is not linked anywhere; after go-live set `"workers_dev": false` so only elektratel.com serves the site.
+- Forms on preview: Turnstile secret not set yet → submissions are refused with an error (no false success). Mail provider not chosen yet.
