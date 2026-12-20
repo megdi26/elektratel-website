@@ -41,3 +41,4 @@
 - Rollback: GoDaddy > elektratel.com > DNS > Naamservers > GoDaddy-naamservers (needs SMS code). The old GoDaddy DNS zone is still there.
 - 2026-12-19 22:40 UTC: HTTP/3 (QUIC) turned off in the zone after the owner's Chrome showed ERR_QUIC_PROTOCOL_ERROR while the site answered 200 worldwide (check-host.net). Can be turned back on later.
 - Live form tests: contact form mails received in info@ at 21:23 and 21:27 UTC.
+- 2026-12-20: mail authentication (owner approved): DKIM CNAMEs selector1/selector2._domainkey (DNS only) published in Cloudflare and DKIM signing ENABLED in Microsoft Defender (status Valid). DMARC TXT _dmarc = "v=DMARC1; p=none;" (monitor only, no report address). Next step later, with approval: p=quarantine.
